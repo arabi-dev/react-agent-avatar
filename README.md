@@ -188,6 +188,15 @@ The source of each part lives in `src/parts/`: `Head.tsx` (face features), `Hair
 The demo in `demo/` is deployed to GitHub Pages by `.github/workflows/pages.yml` on every
 push to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions**.
 
+### Releasing
+
+1. Bump `version` in `package.json` (for example `npm version minor`) and push it to `main`.
+2. Create a GitHub release whose tag matches the version, such as `v0.2.0`.
+3. `.github/workflows/publish.yml` builds and stages the package on npm with provenance,
+   using npm trusted publishing (no npm token is stored in the repository).
+4. Approve the staged version on npmjs.com, or run `npx npm@latest stage list` and
+   `npx npm@latest stage approve <stage-id>`.
+
 ## Contributing
 
 Issues and pull requests are welcome. Please run `npm run typecheck && npm test` before
