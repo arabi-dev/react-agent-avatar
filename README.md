@@ -1,14 +1,14 @@
 # react-agent-avatar
 
 [![npm version](https://img.shields.io/npm/v/react-agent-avatar.svg)](https://www.npmjs.com/package/react-agent-avatar)
-[![CI](https://github.com/arabidotdev/react-agent-avatar/actions/workflows/ci.yml/badge.svg)](https://github.com/arabidotdev/react-agent-avatar/actions/workflows/ci.yml)
-[![license](https://img.shields.io/github/license/arabidotdev/react-agent-avatar.svg)](./LICENSE)
+[![CI](https://github.com/arabi-dev/react-agent-avatar/actions/workflows/ci.yml/badge.svg)](https://github.com/arabi-dev/react-agent-avatar/actions/workflows/ci.yml)
+[![license](https://img.shields.io/github/license/arabi-dev/react-agent-avatar.svg)](./LICENSE)
 
 Full-body SVG avatars for React. Face, hair, hats, clothes, shoes, poses and
 accessories are all props, so you can build a character by hand or generate one
 from a seed such as a user name or email.
 
-**[Live demo →](https://arabidotdev.github.io/react-agent-avatar/)**
+**[Live demo →](https://arabi-dev.github.io/react-agent-avatar/)**
 
 ![A row of generated avatars](./docs/preview.png)
 

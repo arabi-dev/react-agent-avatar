@@ -4,13 +4,13 @@
   "description": "Configurable full-body SVG avatars for React: face, hair, clothes, shoes, poses and accessories, all set through props or generated from a seed.",
   "license": "MIT",
   "author": "Ahmed Arabi",
-  "homepage": "https://arabidotdev.github.io/react-agent-avatar/",
+  "homepage": "https://arabi-dev.github.io/react-agent-avatar/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/arabidotdev/react-agent-avatar.git"
+    "url": "git+https://github.com/arabi-dev/react-agent-avatar.git"
   },
   "bugs": {
-    "url": "https://github.com/arabidotdev/react-agent-avatar/issues"
+    "url": "https://github.com/arabi-dev/react-agent-avatar/issues"
   },
   "keywords": [
     "react",

@@ -9,7 +9,7 @@ import {
   type Shape,
 } from '../src';
 
-const REPO_URL = 'https://github.com/arabidotdev/react-agent-avatar';
+const REPO_URL = 'https://github.com/arabi-dev/react-agent-avatar';
 const NPM_URL = 'https://www.npmjs.com/package/react-agent-avatar';
 
 type StyleKey = Exclude<keyof typeof AVATAR_OPTIONS, 'shape'>;
