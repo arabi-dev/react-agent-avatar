@@ -1,0 +1,75 @@
+{
+  "name": "react-agent-avatar",
+  "version": "0.1.0",
+  "description": "Configurable full-body SVG avatars for React: face, hair, clothes, shoes, poses and accessories, all set through props or generated from a seed.",
+  "license": "MIT",
+  "author": "Ahmed Arabi",
+  "homepage": "https://arabidotdev.github.io/react-agent-avatar/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arabidotdev/react-agent-avatar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arabidotdev/react-agent-avatar/issues"
+  },
+  "keywords": [
+    "react",
+    "avatar",
+    "avatar-generator",
+    "svg",
+    "full-body",
+    "character",
+    "illustration",
+    "identicon",
+    "generator",
+    "typescript"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "demo": "vite --config vite.demo.config.ts",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^10.6.9",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^10.6.9",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

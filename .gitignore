@@ -1,0 +1,8 @@
+node_modules
+dist
+storybook-static
+*.log
+.playwright-mcp
+demo-dist
+*.tgz
+.DS_Store

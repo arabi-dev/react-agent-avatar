@@ -1,0 +1,261 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'Hiragino Sans GB', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 48px;
+}
+
+.hero {
+  line-height: 0;
+}
+
+/* Toolbar */
+.editor-wrap {
+  position: relative;
+  margin-top: 40px;
+  max-width: min(100%, 1200px);
+}
+
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 0;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 1240px) {
+  .editor {
+    border-radius: 24px;
+  }
+}
+
+.section {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin: 0 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.15);
+  display: grid;
+  place-items: center;
+  transition: background 0.3s;
+}
+
+.section:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.crop {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  pointer-events: none;
+  flex: none;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 1.5px solid #fff;
+}
+
+.shape-icon {
+  width: 14px;
+  height: 14px;
+  background: #fff;
+}
+
+.shape-circle {
+  border-radius: 9999px;
+}
+
+.shape-rounded {
+  border-radius: 4px;
+}
+
+.divider {
+  width: 2px;
+  height: 20px;
+  margin: 0 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.icon-button {
+  position: relative;
+  margin: 0 8px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  transition: color 0.3s;
+}
+
+.icon-button:hover {
+  color: #dcfce7;
+}
+
+/* Tooltips */
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #fff;
+  color: #000;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+
+[data-tip]:hover::after {
+  opacity: 1;
+}
+
+/* Code popover */
+.code-anchor {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.code {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 20px;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: pre;
+  max-height: 55vh;
+  max-width: calc(100vw - 32px);
+  overflow: auto;
+  text-align: left;
+  user-select: text;
+}
+
+/* Name input */
+.name-input {
+  width: 256px;
+  height: 40px;
+  margin-top: 40px;
+  padding: 8px;
+  border: none;
+  border-radius: 9999px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+}
+
+.name-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 0 20px;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 0;
+}
+
+.thumb {
+  margin: 0 9.5px;
+  border-radius: 9999px;
+  transition: transform 0.2s;
+}
+
+.thumb:hover {
+  transform: scale(1.1);
+}
+
+.more {
+  margin-left: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.3s;
+}
+
+.more:hover {
+  color: #fff;
+}
+
+.links {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.links a:hover {
+  color: #fff;
+}
