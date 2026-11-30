@@ -1,6 +1,6 @@
 {
   "name": "react-agent-avatar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Configurable full-body SVG avatars for React: face, hair, clothes, shoes, poses and accessories, all set through props or generated from a seed.",
   "license": "MIT",
   "author": "Ahmed Arabi",
