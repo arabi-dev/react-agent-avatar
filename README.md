@@ -199,8 +199,8 @@ push to `main`. In the repository settings, set **Pages → Source** to **GitHub
 
 ## Contributing
 
-Issues and pull requests are welcome. Please run `npm run typecheck && npm test` before
-opening a pull request, and add new style values to `src/types.ts`, `src/options.ts` and
+Issues and pull requests are welcome. Please run `npm run typecheck && npm run lint && npm test`
+before opening a pull request, and add new style values to `src/types.ts`, `src/options.ts` and
 the part that draws them.
 
 ## License
