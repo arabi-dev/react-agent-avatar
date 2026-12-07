@@ -410,6 +410,7 @@ export function Shoes({ c, g }: P) {
         const x = f.x + dir(side) * 2;
         const l = x - w / 2;
         const r = x + w / 2;
+        // biome-ignore lint/correctness/useJsxKeyInIterable: always rendered inside the keyed <g> below.
         const foot = <ellipse cx={x} cy={A + 9} rx={w / 2 - 3} ry={9} fill={c.faceColor} />;
         switch (c.shoeStyle) {
           case 'boots':

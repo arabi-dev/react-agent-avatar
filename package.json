@@ -48,17 +48,19 @@
     "build": "tsup && tsc -p tsconfig.build.json",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "demo": "vite --config vite.demo.config.ts",
     "build:demo": "vite build --config vite.demo.config.ts",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "peerDependencies": {
     "react": ">=18"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@storybook/react-vite": "^10.6.9",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

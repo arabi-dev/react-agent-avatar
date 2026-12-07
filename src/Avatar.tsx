@@ -73,7 +73,7 @@ export function Avatar(props: AvatarProps) {
   } = props;
   const svgRef = useRef<SVGSVGElement>(null);
   const key = JSON.stringify(overrides);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `overrides` is a new object on every render, so compare it by value through `key`.
   const c = useMemo(() => genConfig({ ...overrides, seed }), [key, seed]);
   const holding = HANDHELD.includes(c.accessoryStyle) ? holdingSide(c.pose) : undefined;
   const g = getGeometry(c.sex, c.bodyType, c.pose, holding);
