@@ -42,8 +42,47 @@ button {
   padding-top: 48px;
 }
 
+/* SVG / 3D switch above the avatar */
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.switch {
+  display: flex;
+  margin: 0;
+  padding: 4px;
+  border: none;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.switch button {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: background 0.3s, color 0.3s;
+}
+
+.switch button:hover {
+  color: #fff;
+}
+
+.switch button.active {
+  background: #fff;
+  color: #000;
+}
+
 .hero {
   line-height: 0;
+  /* Room for the full-body avatar, so switching to the head view does not move the page. */
+  min-height: 360px;
+  display: grid;
+  place-items: center;
 }
 
 /* Toolbar */

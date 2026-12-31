@@ -1,7 +1,7 @@
 {
   "name": "react-agent-avatar",
-  "version": "0.1.1",
-  "description": "Configurable full-body SVG avatars for React: face, hair, clothes, shoes, poses and accessories, all set through props or generated from a seed.",
+  "version": "0.2.0",
+  "description": "Configurable full-body avatars for React, as SVG or in 3D: face, hair, clothes, shoes, poses and accessories, all set through props or generated from a seed.",
   "license": "MIT",
   "author": "Ahmed Arabi",
   "homepage": "https://arabi-dev.github.io/react-agent-avatar/",
@@ -22,7 +22,10 @@
     "illustration",
     "identicon",
     "generator",
-    "typescript"
+    "typescript",
+    "3d",
+    "three",
+    "react-three-fiber"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -33,6 +36,18 @@
       "types": "./dist/types/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./3d": {
+      "types": "./dist/types/3d/index.d.ts",
+      "import": "./dist/3d.js",
+      "require": "./dist/3d.cjs"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "3d": [
+        "dist/types/3d/index.d.ts"
+      ]
     }
   },
   "files": [
@@ -57,18 +72,32 @@
     "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": ">=18",
+    "@react-three/fiber": ">=9",
+    "three": ">=0.156"
+  },
+  "peerDependenciesMeta": {
+    "@react-three/fiber": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/test-renderer": "^9.1.1",
     "@storybook/react-vite": "^10.6.9",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
     "happy-dom": "^21.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^10.6.9",
+    "three": "^0.187.0",
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
