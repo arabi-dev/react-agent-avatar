@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import {
   Avatar,
   AVATAR_OPTIONS,
@@ -8,6 +8,10 @@ import {
   type AvatarFullConfig,
   type Shape,
 } from '../src';
+import type { AvatarLook, AvatarView } from '../src/3d';
+
+// three.js is loaded only when a 3D look is chosen.
+const Avatar3D = lazy(() => import('../src/3d').then((m) => ({ default: m.Avatar3D })));
 
 const REPO_URL = 'https://github.com/arabi-dev/react-agent-avatar';
 const NPM_URL = 'https://www.npmjs.com/package/react-agent-avatar';
@@ -56,6 +60,19 @@ const SECTIONS: Section[] = [
 
 const SHAPES: Shape[] = ['rounded', 'circle', 'square'];
 
+/** How the big avatar is drawn: the SVG, or one of the 3D looks. */
+type Mode = '2d' | AvatarLook;
+const MODES: { id: Mode; label: string }[] = [
+  { id: '2d', label: 'SVG' },
+  { id: 'classic', label: '3D classic' },
+  { id: 'comic', label: '3D comic' },
+  { id: 'game', label: '3D game' },
+];
+const VIEWS: { id: AvatarView; label: string }[] = [
+  { id: 'full', label: 'Full body' },
+  { id: 'head', label: 'Head' },
+];
+
 const next = <T,>(list: readonly T[], value: T) => list[(list.indexOf(value) + 1) % list.length];
 
 /** Part of an avatar, zoomed on `focus`, inside a round window. */
@@ -84,6 +101,8 @@ function newBatch() {
 export function App() {
   const [config, setConfig] = useState<AvatarFullConfig>(() => genConfig());
   const [shape, setShape] = useState<Shape>('rounded');
+  const [mode, setMode] = useState<Mode>('2d');
+  const [view, setView] = useState<AvatarView>('full');
   const [name, setName] = useState('');
   const [showCode, setShowCode] = useState(false);
   const [batch, setBatch] = useState(newBatch);
@@ -118,16 +137,42 @@ export function App() {
     if (svg) downloadAvatarSvg(svg as SVGSVGElement, `${name.trim() || 'avatar'}.svg`, { background: config.bgColor, shape });
   };
 
-  const code = useMemo(
-    () => `const config = ${JSON.stringify(config, null, 2)}\n<Avatar style={{ width: '10rem' }} {...config} />`,
-    [config],
-  );
+  const code = useMemo(() => {
+    const json = `const config = ${JSON.stringify(config, null, 2)}`;
+    if (mode === '2d') return `${json}\n<Avatar style={{ width: '10rem' }} {...config} />`;
+    return `import { Avatar3D } from 'react-agent-avatar/3d';\n\n${json}\n<Avatar3D look="${mode}" view="${view}" style={{ width: '10rem' }} {...config} />`;
+  }, [config, mode, view]);
 
   return (
     <div className="page">
       <main className="main">
+        <div className="modes">
+          <fieldset className="switch" aria-label="Drawing style">
+            {MODES.map((m) => (
+              <button key={m.id} type="button" className={mode === m.id ? 'active' : ''} aria-pressed={mode === m.id} onClick={() => setMode(m.id)}>
+                {m.label}
+              </button>
+            ))}
+          </fieldset>
+          {mode !== '2d' && (
+            <fieldset className="switch" aria-label="View">
+              {VIEWS.map((v) => (
+                <button key={v.id} type="button" className={view === v.id ? 'active' : ''} aria-pressed={view === v.id} onClick={() => setView(v.id)}>
+                  {v.label}
+                </button>
+              ))}
+            </fieldset>
+          )}
+        </div>
+
         <div ref={avatarRef} className="hero">
-          <Avatar {...config} shape={shape} style={{ width: 216 }} title="Your avatar" />
+          {mode === '2d' ? (
+            <Avatar {...config} shape={shape} style={{ width: 216 }} title="Your avatar" />
+          ) : (
+            <Suspense fallback={null}>
+              <Avatar3D {...config} look={mode} view={view} shape={shape} animated style={{ width: 216 }} title="Your avatar" />
+            </Suspense>
+          )}
         </div>
 
         <div className="editor-wrap" ref={codeRef}>
@@ -166,12 +211,16 @@ export function App() {
                 </svg>
               </button>
             </div>
-            <span className="divider" />
-            <button type="button" className="icon-button" data-tip="Download" aria-label="Download SVG" onClick={download}>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 4v11M7 10l5 5 5-5M4 20h16" />
-              </svg>
-            </button>
+            {mode === '2d' && (
+              <>
+                <span className="divider" />
+                <button type="button" className="icon-button" data-tip="Download" aria-label="Download SVG" onClick={download}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 4v11M7 10l5 5 5-5M4 20h16" />
+                  </svg>
+                </button>
+              </>
+            )}
           </div>
         </div>
 
@@ -200,7 +249,13 @@ export function App() {
                 setName('');
               }}
             >
-              <Crop config={c} size={40} focus={{ x: 120, y: 92, scale: 0.42 }} background={c.bgColor} />
+              {mode === '2d' ? (
+                <Crop config={c} size={40} focus={{ x: 120, y: 92, scale: 0.42 }} background={c.bgColor} />
+              ) : (
+                <Suspense fallback={null}>
+                  <Avatar3D {...c} look={mode} view="head" style={{ width: 40, pointerEvents: 'none' }} animated={false} />
+                </Suspense>
+              )}
             </button>
           ))}
           <button type="button" className="more" aria-label="More avatars" onClick={() => setBatch(newBatch())}>

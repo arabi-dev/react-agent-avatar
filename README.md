@@ -6,7 +6,8 @@
 
 Full-body SVG avatars for React. Face, hair, hats, clothes, shoes, poses and
 accessories are all props, so you can build a character by hand or generate one
-from a seed such as a user name or email.
+from a seed such as a user name or email. The same avatars also come
+[in 3D](#3d-avatars), in three drawing styles, as a full figure or as a head.
 
 **[Live demo →](https://arabi-dev.github.io/react-agent-avatar/)**
 
@@ -21,6 +22,8 @@ from a seed such as a user name or email.
 - **SVG download** built in, with backgrounds and gradients included in the file.
 - **Typed**: written in TypeScript, every option is a string-literal union.
 - **No dependencies**: nothing to install besides React.
+- **3D when you want it**: `react-agent-avatar/3d` draws the same avatar from the same seed with
+  [react-three-fiber](https://github.com/pmndrs/react-three-fiber), in a classic, a comic or a video game look. It is a separate import, so the SVG avatar never loads three.js.
 
 ## Install
 
@@ -124,6 +127,88 @@ fixed default seed, so the avatar does not change between renders.
 
 The figure keeps a 3:5 aspect ratio: set `style.width` and the height follows.
 
+## 3D avatars
+
+The `react-agent-avatar/3d` entry draws the same avatars in 3D. It needs two more
+packages, and React 19 (react-three-fiber 9 requires it):
+
+```bash
+npm install three @react-three/fiber
+```
+
+```tsx
+import { Avatar3D } from 'react-agent-avatar/3d';
+
+<Avatar3D seed="alice@example.com" />                        // full body, classic look
+<Avatar3D seed="alice@example.com" look="comic" />           // comic look
+<Avatar3D seed="alice@example.com" look="game" />            // sculpted game character
+<Avatar3D seed="alice@example.com" view="head" />            // head only, in a circle
+<Avatar3D seed="alice" hatStyle="cowboy" style={{ width: 96 }} />
+```
+
+A seed gives the same character in 2D and in 3D, and every option and colour
+of `<Avatar />` works here too. `<Avatar3D />` adds these props:
+
+| Prop | Values |
+| --- | --- |
+| `look` | `classic` (default): soft matte colours, close to the SVG avatar. `comic`: flat colours, two-tone shading, wobbly ink outlines, a bigger head and ink-dot eyes. `game`: a sculpted video game character with folded cloth, locks of hair, real eyes, soft skin and cast shadows. |
+| `view` | `full` (default): the whole figure, 3:5. `head`: only the head, 1:1. |
+| `animated` | `'hover'` (default): a still picture that comes alive under the pointer. `true`: always moving while on screen. `false`: never. A moving avatar breathes, blinks, waves in the `wave` pose and turns its head towards the pointer. |
+| `turn` | how far the avatar is turned at rest, in degrees, default `0` |
+| `shape` | as for `<Avatar />`; the head view defaults to `circle` |
+
+`downloadable` and `downloadFileName` are SVG-only and are not available in 3D.
+
+### Many avatars on one page
+
+Browsers allow only about 16 WebGL canvases per page. `<Avatar3D />` stays under
+that for you: a still avatar is drawn once and shown as a picture, so a list can
+hold hundreds. All pictures are drawn by one hidden canvas, one after the other, and
+only an avatar that is moving holds a canvas of its own. With the default
+`animated="hover"` that is one at a time. Use `animated={true}` for a few avatars
+at most.
+
+### In your own scene
+
+`AvatarModel` is the avatar as a three.js group, for use inside your own
+`<Canvas>`. One unit is one pixel of the SVG avatar: the feet stand on `y = 0`
+and the figure is about 370 units tall. In the `head` view the centre of the head
+is at the origin.
+
+```tsx
+import { Canvas } from '@react-three/fiber';
+import { AvatarLights, AvatarModel } from 'react-agent-avatar/3d';
+
+<Canvas flat camera={{ position: [0, 172, 1030], fov: 22, near: 50, far: 4000 }}>
+  <AvatarLights />
+  <AvatarModel seed="alice" look="comic" animated />
+  <group position={[160, 0, 0]}>
+    <AvatarModel seed="bob" />
+  </group>
+</Canvas>
+```
+
+`flat` turns off tone mapping, so the colours match the palette. `AvatarLights`
+are the lights the `classic` and `comic` looks are tuned for. The `game` look has its own
+set, with a shadow and a studio to reflect. Add it with `look`, and turn shadows on:
+
+```tsx
+<Canvas flat shadows="percentage" camera={{ position: [0, 186, 1116], fov: 22, near: 50, far: 4000 }}>
+  <AvatarLights look="game" />
+  <AvatarModel seed="alice" look="game" animated />
+</Canvas>
+```
+
+A game character has longer legs, so it is about 400 units tall.
+
+### How 3D differs from the SVG
+
+Every option value is drawn in 3D, but in the `classic` and `comic` looks some details are simplified: face
+details (eyes, brows, mouths) are flat shapes laid on the head, clothes details
+(collars, pockets, buttons) are laid on the body, and a few small touches of the
+SVG are left out, such as the seams of jeans, the shine on a bald head and the
+fringe of a scarf. A hand holding an item is held forward instead of hanging at the side.
+
 ## Download as SVG
 
 ```tsx
@@ -163,6 +248,9 @@ generation. The package is marked `"use client"`, so in the Next.js App Router y
 render `<Avatar />` straight from a server component. Pass a `seed` (or a full config) to
 get the same markup on the server and the client.
 
+`<Avatar3D />` needs WebGL, so on the server it renders only its box with the background
+colour; the avatar is drawn once the page is running in the browser.
+
 ## Development
 
 ```bash
@@ -182,6 +270,11 @@ renders every value of one option side by side.
 The source of each part lives in `src/parts/`: `Head.tsx` (face features), `Hair.tsx`
 (hair and hats), `Body.tsx` (skin and arms), `Clothes.tsx` (tops, bottoms, shoes) and
 `Accessory.tsx`. Poses and body proportions are in `src/geometry.ts`.
+
+The 3D avatar lives in `src/3d/` and reuses the config, seeds and poses of the 2D one.
+Its parts are in `src/3d/parts/`, with one file per 2D part plus `Hats3D.tsx`. The
+`classic` and `comic` looks are materials and outlines in `src/3d/look.tsx`, so they share
+each part. The `game` look has sculpted parts of its own in `src/3d/game/`.
 
 ### Demo page
 
